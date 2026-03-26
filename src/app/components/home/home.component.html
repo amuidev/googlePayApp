@@ -1,0 +1,37 @@
+<div class="home-container">
+  <div class="hero-section">
+    <h1>Google Pay Push Provisioning</h1>
+    <p>Add your card to Google Pay wallet</p>
+  </div>
+
+  <div class="product-card">
+    <div class="product-image">
+      <span class="product-icon">💳</span>
+    </div>
+    <h2>Add Card to Google Pay</h2>
+    <p class="product-description">Securely add your payment card to Google Pay using Web Push Provisioning.</p>
+
+    <div class="divider"></div>
+
+    <div class="pay-section">
+      <p class="pay-label">Get Started</p>
+      <app-google-pay
+        [config]="googlePayConfig"
+        (paymentEvent)="onPaymentEvent($event)"
+      ></app-google-pay>
+    </div>
+  </div>
+
+  <div class="status-card" *ngIf="lastEvent">
+    <h3 *ngIf="lastEvent.type === 'success'">Card Added Successfully!</h3>
+    <h3 *ngIf="lastEvent.type === 'failure'">Provisioning Failed</h3>
+    <h3 *ngIf="lastEvent.type === 'cancel'">Provisioning Cancelled</h3>
+    <h3 *ngIf="lastEvent.type === 'sessionCreated'">Session Created</h3>
+    <h3 *ngIf="lastEvent.type === 'ready'">Google Pay Window Ready</h3>
+    <p>Event: {{ lastEvent.type }}</p>
+    <details *ngIf="lastEvent.data">
+      <summary>View Event Details</summary>
+      <pre>{{ lastEvent.data | json }}</pre>
+    </details>
+  </div>
+</div>

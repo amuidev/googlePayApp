@@ -1,0 +1,19 @@
+<div class="google-pay-wrapper">
+  <!-- Official Google Pay "Add to Google Pay" button per brand guidelines -->
+  <a
+    class="google-pay-link"
+    (click)="openGooglePay(); $event.preventDefault()"
+    [class.disabled]="status === 'loading'"
+    href="#"
+  >
+    <img
+      src="https://pay.google.com/gp/v/a/pushprovisioning/saveButtonImage?hl=en-US"
+      rel="opener"
+      alt="Add to Google Pay"
+      class="gpay-button-img"
+    />
+  </a>
+  <p class="status-text" *ngIf="status === 'loading'">Opening Google Pay...</p>
+  <p class="status-text success" *ngIf="status === 'success'">Card added successfully!</p>
+  <p class="status-text error" *ngIf="status === 'error'">Failed — click to try again</p>
+</div>
